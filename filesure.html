@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company story from its filings</title>
+<link rel="stylesheet" href="filesure.css">
+</head>
+<body>
+<header>
+  <h1 id="name">Loading filings…</h1>
+  <p id="summary"></p>
+  <p class="tag">The company and every figure are made up.</p>
+</header>
+<main>
+  <div id="tiles" class="tiles"></div>
+  <div class="bar-row">
+    <span>Units</span><span class="group" id="units"><button data-u="auto" aria-pressed="true">Auto</button><button data-u="lakh" aria-pressed="false">₹ lakh</button><button data-u="cr" aria-pressed="false">₹ cr</button></span>
+    <button id="csv">Download cleaned CSV</button><button id="print">Print</button>
+    <label class="file">Load another filings.json <input type="file" id="file" accept=".json,application/json"></label>
+  </div>
+  <p id="msg" role="status"></p>
+  <details><summary>How to read this page</summary>
+    <p>An Indian financial year runs April to March, so 2019-20 ends on 31 March 2020.</p>
+    <p>1 lakh is ₹1,00,000. 1 crore (cr) is 100 lakh.</p>
+    <p>A share allotment means the company issued new shares, usually for money. An annual return is a yearly filing that includes the number of shareholders.</p>
+    <p>Profit margin is profit as a share of revenue.</p>
+  </details>
+  <section><h2>The company today</h2><dl id="today"></dl></section>
+  <section>
+    <h2>How the money changed</h2>
+    <div class="group" id="modes"><button data-k="rev" aria-pressed="true">Revenue</button><button data-k="pro" aria-pressed="false">Profit or loss</button><button data-k="margin" aria-pressed="false">Profit margin</button></div>
+    <label class="check"><input type="checkbox" id="raw"> Show figures as first filed</label>
+    <div id="chart"></div>
+    <div id="detail" aria-live="polite">Tap or point at a bar for details.</div>
+    <p>F funding, L loan taken, R loan repaid, D director change, ! data problem. These show when things happened, not what caused the numbers.</p>
+  </section>
+  <section>
+    <h2>Year by year</h2>
+    <div class="group" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="attention" aria-pressed="false">Needs attention</button><button data-f="bad" aria-pressed="false">Losses and gaps</button><button data-f="good" aria-pressed="false">Profitable</button></div>
+    <ol id="years"></ol>
+  </section>
+  <section><h2>Problems in the data, and what we did</h2><ul id="issues"></ul></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
